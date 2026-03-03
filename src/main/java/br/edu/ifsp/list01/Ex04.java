@@ -24,8 +24,15 @@ public class Ex04 {
     }
 
     int compute(int n, int c, int m) {
-        int output =  -1;
-        //put your logic here
-        return output;
+        int totalChocolates = n / c;
+        int embalagens = totalChocolates;
+
+        while (embalagens >= m) {
+            int novosChocolates = embalagens / m;
+            totalChocolates += novosChocolates;
+            embalagens = (embalagens % m) + novosChocolates;
+        }
+
+        return totalChocolates;
     }
 }

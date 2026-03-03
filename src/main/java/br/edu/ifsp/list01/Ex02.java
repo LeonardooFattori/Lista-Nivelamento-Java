@@ -27,8 +27,16 @@ public class Ex02 {
     }
 
     String compute(int a, int b, int c) {
-        String output = null;
-        //put your logic here
-        return output;
+        if(a <= 0 || b <=0 || c <= 0) return "Erro";
+        if(a + b <= c || b + c <= a || a + c <= b){
+            return "Nao forma triangulo";
+        }
+        if(a == b && a == c){
+            return "Equilatero";
+        }
+        if(a == b || a == c || b == c){
+            return "Isosceles";
+        }
+        return "Escaleno";
     }
 }

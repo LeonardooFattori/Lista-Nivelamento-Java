@@ -28,8 +28,14 @@ public class Ex08 {
     }
 
     int compute(int n, int c) {
-        int output = -1;
-        //put your logic here
-        return output;
+        int totalCents = 0;
+        int precoAtual = c;
+        for (int i = 0; i < n; i++) {
+            totalCents += precoAtual;
+            if (precoAtual > 1) {
+                precoAtual--;
+            }
+        }
+        return totalCents;
     }
 }

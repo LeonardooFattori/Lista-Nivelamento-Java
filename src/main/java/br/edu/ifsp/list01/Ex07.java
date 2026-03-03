@@ -27,8 +27,12 @@ public class Ex07 {
     }
 
     double compute(int x, double v1, double v2, double a) {
-        double output = -0.1;
-        //put your logic here
-        return output;
+        double valorTotal;
+        if(a <= x){
+            valorTotal = v1*a;
+        }else{
+            valorTotal = v2*a;
+        }
+        return valorTotal;
     }
 }

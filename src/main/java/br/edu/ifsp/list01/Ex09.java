@@ -1,5 +1,7 @@
 package br.edu.ifsp.list01;
 
+import java.util.Locale;
+
 /*
     Faça um programa que leia um conjunto de valores que correspondem as idades de pessoas de uma comunidade. Quando
     o valor fornecido for um número negativo, significa que não existem mais idades para serem lidas. Após a leitura,
@@ -25,8 +27,31 @@ public class Ex09 {
     }
 
     String compute(int[] input) {
-        String output = null;
-        //put your logic here
-        return output;
+        if (input == null || input.length == 0 || input[0] < 0) {
+            return "0.00 0 0.00%";
+        }
+        double somaIdades = 0;
+        int totalPessoas = 0;
+        int maioresDeIdade = 0;
+        int idosos = 0;
+
+        for (int idade : input) {
+            if (idade < 0) break;
+            somaIdades += idade;
+            totalPessoas++;
+
+            if (idade >= 18) {
+                maioresDeIdade++;
+            }
+
+            if (idade > 75) {
+                idosos++;
+            }
+        }
+
+        double media = somaIdades / totalPessoas;
+        double porcentagemIdosos = (idosos * 100.0) / totalPessoas;
+
+        return String.format(Locale.US, "%.2f %d %.2f%%",media, maioresDeIdade, porcentagemIdosos);
     }
 }
